@@ -1,0 +1,37 @@
+[package]
+name = "deepseek-v3"
+version = "0.1.0"
+edition = "2021"
+description = "DeepSeek-V3 inference engine in Rust"
+
+[dependencies]
+candle-core = "0.8"
+candle-nn = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+clap = { version = "4", features = ["derive"] }
+tokenizers = "0.20"
+safetensors = "0.4"
+anyhow = "1"
+half = { version = "2", features = ["num-traits"] }
+indicatif = "0.17"
+memmap2 = "0.9"
+rand = "0.8"
+glob = "0.3"
+
+[features]
+default = []
+cuda = ["candle-core/cuda", "candle-nn/cuda"]
+nccl = ["cuda"]
+
+[[bin]]
+name = "generate"
+path = "src/main.rs"
+
+[[bin]]
+name = "convert"
+path = "src/bin/convert.rs"
+
+[[bin]]
+name = "fp8-cast-bf16"
+path = "src/bin/fp8_cast_bf16.rs"
